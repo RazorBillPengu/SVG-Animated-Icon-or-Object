@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated Bird Icon</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e1b2c; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+         font-family: Georgia, "Times New Roman", serif; }
+  svg { width: 300px; height: 300px; display: block; }
+  a { color: #8fb4d9; font-style: italic; font-size: 15px; text-decoration: none; letter-spacing: .5px; }
+  a:hover, a:focus-visible { color: #ffe9a8; text-decoration: underline; }
+
+  /* Whole bird gently bobs */
+  .bird { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(4px); } 50% { transform: translateY(-6px); } }
+
+  /* Wings flap around the shoulder */
+  .wing-l { transform-origin: 146px 152px; animation: flap-l 0.8s ease-in-out infinite; }
+  .wing-r { transform-origin: 154px 152px; animation: flap-r 0.8s ease-in-out infinite; }
+  @keyframes flap-l { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-38deg); } }
+  @keyframes flap-r { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(38deg); } }
+
+  /* Tail wag */
+  .tail { transform-origin: 150px 232px; animation: wag 1.6s ease-in-out infinite; }
+  @keyframes wag { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+  /* Twinkling sparks */
+  .spark { animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .s2 { animation-delay: .8s; } .s3 { animation-delay: 1.6s; }
+  @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bird, .wing-l, .wing-r, .tail, .spark { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" role="img"
+     aria-label="Animated bird flapping its wings">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0" stop-color="#244566"/>
+      <stop offset="1" stop-color="#0a1422"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="1" stop-color="#f0b45a"/>
+    </linearGradient>
+    <clipPath id="badge"><circle cx="150" cy="150" r="140"/></clipPath>
+  </defs>
+
+  <circle cx="150" cy="150" r="140" fill="url(#bg)"/>
+  <circle cx="150" cy="150" r="140" fill="none" stroke="#f0b45a" stroke-opacity=".5" stroke-width="2"/>
+
+  <g clip-path="url(#badge)">
+    <circle class="spark s1" cx="62" cy="70" r="3" fill="#ffe9a8"/>
+    <circle class="spark s2" cx="238" cy="88" r="2.5" fill="#ffe9a8"/>
+    <circle class="spark s3" cx="226" cy="236" r="3" fill="#ffe9a8"/>
+    <circle class="spark s2" cx="70" cy="224" r="2.5" fill="#ffe9a8"/>
+
+    <g class="bird">
+      <!-- Wings (behind body) -->
+      <path class="wing-l" fill="url(#gold)"
+        d="M146,152 C110,112 70,92 40,102 C60,112 70,127 62,140 C80,140 92,150 88,162 C108,160 125,162 146,166 Z"/>
+      <path class="wing-r" fill="url(#gold)"
+        d="M154,152 C190,112 230,92 260,102 C240,112 230,127 238,140 C220,140 208,150 212,162 C192,160 175,162 154,166 Z"/>
+
+      <!-- Tail feathers -->
+      <g class="tail" fill="none" stroke="#f0b45a" stroke-width="7" stroke-linecap="round">
+        <path d="M150,226 L128,262"/>
+        <path d="M150,228 L150,268"/>
+        <path d="M150,226 L172,262"/>
+      </g>
+
+      <!-- Body -->
+      <path fill="#ffe9a8"
+        d="M150,140 C186,140 202,172 186,198 C176,214 160,226 150,246 C140,226 124,214 114,198 C98,172 114,140 150,140 Z"/>
+      <path fill="#f0b45a" fill-opacity=".55"
+        d="M150,172 C170,172 178,190 168,204 C162,212 156,220 150,232 C144,220 138,212 132,204 C122,190 130,172 150,172 Z"/>
+
+      <!-- Head, beak, eye -->
+      <circle cx="150" cy="128" r="18" fill="#fff3d0"/>
+      <path d="M166,124 L188,132 L166,138 Z" fill="#f0b45a"/>
+      <circle cx="156" cy="124" r="3" fill="#0a1422"/>
+    </g>
+  </g>
+</svg>
+
+<a href="index.html">← Back to the poem</a>
+
+</body>
+</html>
